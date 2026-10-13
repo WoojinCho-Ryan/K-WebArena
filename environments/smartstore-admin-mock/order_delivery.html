@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배송현황 관리 - 스마트스토어센터</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>스마트스토어 센터</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="icon">⌂</i> 홈
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">▦</i> 상품관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="product_list.html">상품 조회/수정</a></li>
+                            <li><a href="product_register.html">상품 등록</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">🧾</i> 판매관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="order_check.html">발주(주문)확인/발송관리</a></li>
+                            <li><a href="order_delivery.html">배송현황 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">✉</i> 문의/리뷰관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="cs_inquiry.html">고객 문의 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">💰</i> 정산관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="settlement.html">정산내역</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="메뉴 열기/닫기">☰</button>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <span class="store-name">테스트스토어(TEST)</span>
+                        <span class="user-role">판매자</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">배송현황 관리</h1>
+                </div>
+
+                <div class="search-filter-box">
+                    <div class="filter-row">
+                        <div class="filter-label">검색어</div>
+                        <div class="filter-content">
+                            <select id="searchType" class="form-control" style="width: 150px;">
+                                <option value="receiver">수취인명</option>
+                                <option value="buyer">주문자명</option>
+                                <option value="order_number">주문번호</option>
+                                <option value="tracking">송장번호</option>
+                            </select>
+                            <input type="text" id="searchKeyword" class="form-control flex-1" placeholder="검색어를 입력하세요">
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">배송상태</div>
+                        <div class="filter-content checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" id="chkShipping" checked> 배송중</label>
+                            <label class="checkbox-label"><input type="checkbox" id="chkDelivered" checked> 배송완료</label>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">택배사</div>
+                        <div class="filter-content">
+                            <select id="courierFilter" class="form-control" style="width: 150px;">
+                                <option value="">전체</option>
+                                <option>CJ대한통운</option>
+                                <option>한진택배</option>
+                                <option>롯데택배</option>
+                                <option>우체국택배</option>
+                                <option>로젠택배</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" style="width: 100px;" id="btnSearch">검색</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div style="font-size: 13px;">총 <strong id="totalCount" style="color:var(--primary-color);">0</strong>건</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-sm btn-outline" id="btnExcel">엑셀 다운로드</button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>주문일시</th>
+                                <th>상품주문번호</th>
+                                <th>상품명</th>
+                                <th>수취인명</th>
+                                <th>배송지</th>
+                                <th>택배사</th>
+                                <th>송장번호</th>
+                                <th>배송상태</th>
+                                <th>배송추적</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deliveryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="pagination" style="display:flex; justify-content:center; gap:4px; margin-top:16px;"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="mockOrders.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const ITEMS_PER_PAGE = 15;
+        let currentPage = 1;
+        let filtered = [];
+
+        function statusBadge(status) {
+            if (status === '배송중') return `<span style="color:#1976d2; font-weight:600;">배송중</span>`;
+            return `<span style="color:var(--text-light); font-weight:600;">배송완료</span>`;
+        }
+
+        function shortenAddress(addr) {
+            if (!addr) return '';
+            const parts = addr.split(' ');
+            return parts.slice(0, 4).join(' ');
+        }
+
+        function renderRow(order) {
+            return `<tr>
+                <td style="white-space:nowrap;">${order.order_datetime.slice(0, 16)}</td>
+                <td style="font-size:12px;">${order.sub_order_number}</td>
+                <td class="text-left">${order.product_name}${order.option ? ' (' + order.option + ')' : ''}</td>
+                <td>${order.receiver_name}</td>
+                <td style="font-size:12px; max-width:200px; word-break:break-all;">${shortenAddress(order.address)}</td>
+                <td>${order.courier}</td>
+                <td style="font-family:monospace;">${order.tracking_number}</td>
+                <td>${statusBadge(order.status)}</td>
+                <td><button class="btn btn-sm btn-outline btn-track" data-courier="${order.courier}" data-tracking="${order.tracking_number}">조회</button></td>
+            </tr>`;
+        }
+
+        function renderTable() {
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const page = filtered.slice(start, start + ITEMS_PER_PAGE);
+            document.getElementById('deliveryTableBody').innerHTML = page.map(renderRow).join('');
+            document.getElementById('totalCount').textContent = filtered.length;
+            renderPagination();
+
+            document.querySelectorAll('.btn-track').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const courier = btn.dataset.courier;
+                    const tracking = btn.dataset.tracking;
+                    alert(`[${courier}] 운송장 ${tracking}\n배송 추적 페이지로 이동합니다.`);
+                });
+            });
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+            const pg = document.getElementById('pagination');
+            if (totalPages <= 1) { pg.innerHTML = ''; return; }
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="btn btn-sm ${i === currentPage ? 'btn-primary' : 'btn-outline'}"
+                    onclick="goPage(${i})">${i}</button>`;
+            }
+            pg.innerHTML = html;
+        }
+
+        function goPage(p) {
+            currentPage = p;
+            renderTable();
+        }
+
+        function applyFilters() {
+            const chkShipping = document.getElementById('chkShipping').checked;
+            const chkDelivered = document.getElementById('chkDelivered').checked;
+            const keyword = document.getElementById('searchKeyword').value.trim();
+            const searchType = document.getElementById('searchType').value;
+            const courierFilter = document.getElementById('courierFilter').value;
+
+            filtered = mockOrders.filter(o => {
+                if (o.status !== '배송중' && o.status !== '배송완료') return false;
+                if (!chkShipping && o.status === '배송중') return false;
+                if (!chkDelivered && o.status === '배송완료') return false;
+                if (courierFilter && o.courier !== courierFilter) return false;
+                if (keyword) {
+                    if (searchType === 'receiver' && !o.receiver_name.includes(keyword)) return false;
+                    if (searchType === 'buyer' && !o.buyer_name.includes(keyword)) return false;
+                    if (searchType === 'order_number' && !o.order_number.includes(keyword)) return false;
+                    if (searchType === 'tracking' && !o.tracking_number.includes(keyword)) return false;
+                }
+                return true;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        document.getElementById('btnSearch').addEventListener('click', applyFilters);
+        document.getElementById('searchKeyword').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilters(); });
+        document.getElementById('btnExcel').addEventListener('click', () => {
+            alert('엑셀 다운로드 기능은 실제 환경에서 지원됩니다.');
+        });
+
+        applyFilters();
+    </script>
+</body>
+
+</html>

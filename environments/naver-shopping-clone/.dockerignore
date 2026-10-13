@@ -1,0 +1,15 @@
+node_modules
+dist
+*.txt
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.app.json
+!tsconfig.node.json
+!vite.config.ts
+!eslint.config.js
+*.py
+.git
+.gitignore
+README.md

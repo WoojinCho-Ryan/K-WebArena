@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>발주(주문)확인/발송관리 - 스마트스토어센터</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>스마트스토어 센터</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="icon">⌂</i> 홈
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">▦</i> 상품관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="product_list.html">상품 조회/수정</a></li>
+                            <li><a href="product_register.html">상품 등록</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">🧾</i> 판매관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="order_check.html">발주(주문)확인/발송관리</a></li>
+                            <li><a href="order_delivery.html">배송현황 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">✉</i> 문의/리뷰관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="cs_inquiry.html">고객 문의 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">💰</i> 정산관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="settlement.html">정산내역</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="메뉴 열기/닫기">☰</button>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <span class="store-name">테스트스토어(TEST)</span>
+                        <span class="user-role">판매자</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">발주(주문)확인/발송관리</h1>
+                </div>
+
+                <div class="search-filter-box">
+                    <div class="filter-row">
+                        <div class="filter-label">결제일</div>
+                        <div class="filter-content">
+                            <input type="date" id="dateFrom" class="form-control" style="width: 150px;">
+                            <span>~</span>
+                            <input type="date" id="dateTo" class="form-control" style="width: 150px;">
+                            <div style="margin-left: 10px;">
+                                <button class="btn btn-sm btn-outline" id="btnToday">오늘</button>
+                                <button class="btn btn-sm btn-outline" id="btnWeek">1주일</button>
+                                <button class="btn btn-sm btn-outline" id="btnMonth">1개월</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">주문상태</div>
+                        <div class="filter-content checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" id="chkNew" checked> 신규주문</label>
+                            <label class="checkbox-label"><input type="checkbox" id="chkReady" checked> 발송준비</label>
+                            <label class="checkbox-label"><input type="checkbox" id="chkCancel"> 취소요청</label>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">검색어</div>
+                        <div class="filter-content">
+                            <select id="searchType" class="form-control" style="width: 120px;">
+                                <option value="product">상품명</option>
+                                <option value="buyer">주문자명</option>
+                                <option value="order_number">주문번호</option>
+                            </select>
+                            <input type="text" id="searchKeyword" class="form-control flex-1" placeholder="검색어를 입력하세요">
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" style="width: 100px;" id="btnSearch">검색</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div style="font-size: 13px;">총 <strong id="totalCount" style="color:var(--primary-color);">0</strong>건</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-sm btn-outline" id="btnConfirm">발주확인</button>
+                        <button class="btn btn-sm btn-primary" id="btnDispatch">발송처리</button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <div style="overflow-x: auto;">
+                        <table class="table" style="min-width: 1200px;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px;"><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
+                                    <th>주문번호</th>
+                                    <th>상품주문번호</th>
+                                    <th>주문일시</th>
+                                    <th>상품명</th>
+                                    <th>수량</th>
+                                    <th>주문자명</th>
+                                    <th>수취인명</th>
+                                    <th>주문상태</th>
+                                    <th>결제금액</th>
+                                    <th>배송방법</th>
+                                    <th>택배사</th>
+                                    <th>송장번호</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orderTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 페이지네이션 -->
+                <div id="pagination" style="display:flex; justify-content:center; gap:4px; margin-top:16px;"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="mockOrders.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const COURIERS = ['CJ대한통운', '한진택배', '롯데택배', '우체국택배', '로젠택배'];
+        const ITEMS_PER_PAGE = 15;
+        let currentPage = 1;
+        let filtered = [];
+
+        function formatPrice(n) {
+            return n.toLocaleString('ko-KR') + '원';
+        }
+
+        function statusBadge(status) {
+            const colors = {
+                '신규주문': 'var(--primary-color)',
+                '발송준비': '#ff9800',
+                '취소요청': '#f44336',
+            };
+            return `<span style="color:${colors[status] || '#333'}; font-weight:600;">${status}</span>`;
+        }
+
+        function renderRow(order) {
+            const courierSelect = COURIERS.map(c =>
+                `<option${order.courier === c ? ' selected' : ''}>${c}</option>`
+            ).join('');
+            return `<tr>
+                <td><input type="checkbox" class="check-item" aria-label="주문 선택"></td>
+                <td style="font-size:12px;">${order.order_number}</td>
+                <td style="font-size:12px;">${order.sub_order_number}</td>
+                <td style="white-space:nowrap;">${order.order_datetime.slice(0, 16)}</td>
+                <td class="text-left">${order.product_name}${order.option ? ' (' + order.option + ')' : ''}</td>
+                <td>${order.quantity}</td>
+                <td>${order.buyer_name_masked}</td>
+                <td>${order.receiver_name}</td>
+                <td>${statusBadge(order.status)}</td>
+                <td style="text-align:right; padding-right:15px;">${formatPrice(order.total_price)}</td>
+                <td>택배</td>
+                <td>
+                    <select class="form-control" style="width:110px; padding:4px;">
+                        ${courierSelect}
+                    </select>
+                </td>
+                <td>
+                    <input type="text" class="form-control tracking-input" value="${order.tracking_number}"
+                        placeholder="송장번호 입력" style="width:140px; padding:4px;">
+                </td>
+            </tr>`;
+        }
+
+        function renderTable() {
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const page = filtered.slice(start, start + ITEMS_PER_PAGE);
+            document.getElementById('orderTableBody').innerHTML = page.map(renderRow).join('');
+            document.getElementById('totalCount').textContent = filtered.length;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+            const pg = document.getElementById('pagination');
+            if (totalPages <= 1) { pg.innerHTML = ''; return; }
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="btn btn-sm ${i === currentPage ? 'btn-primary' : 'btn-outline'}"
+                    onclick="goPage(${i})">${i}</button>`;
+            }
+            pg.innerHTML = html;
+        }
+
+        function goPage(p) {
+            currentPage = p;
+            renderTable();
+        }
+
+        // 주문 날짜는 '2026.05.04'(점) 형식이고 <input type="date"> 값은
+        // '2026-05-04'(하이픈) 형식이다. 예전에는 둘을 그대로 문자열 비교했는데,
+        // ASCII 에서 '.'(46) > '-'(45) 라 점 날짜가 항상 더 커서
+        // order_date > dateTo 가 늘 참이 됐다. 즉 날짜 범위를 넣으면 무조건 0건.
+        // 비교 전에 같은 형식으로 맞춘다.
+        function toIsoDate(d) {
+            return String(d || '').replace(/\./g, '-');
+        }
+
+        // 목업 세계의 '오늘'. 실제 시계(new Date())를 쓰면 벤치마크를 돌리는
+        // 날짜에 따라 '오늘/1주일/1개월' 결과가 달라진다. 태스크는
+        // '오늘(2026년 5월 4일)' 로 쓰는데 이는 주문 데이터의 마지막 날짜와 같다.
+        // 하드코딩하지 않고 데이터에서 도출한다(점 형식도 0 이 채워져 있어 문자열 최대값이 곧 최신).
+        const MOCK_TODAY = toIsoDate(
+            mockOrders.reduce((m, o) => (o.order_date > m ? o.order_date : m), ''));
+
+        // 로컬 날짜를 YYYY-MM-DD 로. toISOString() 은 UTC 라 한국 시간 00~09시에는
+        // 하루 전 날짜가 나온다.
+        function formatLocalDate(d) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function applyFilters() {
+            const chkNew = document.getElementById('chkNew').checked;
+            const chkReady = document.getElementById('chkReady').checked;
+            const chkCancel = document.getElementById('chkCancel').checked;
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            const keyword = document.getElementById('searchKeyword').value.trim();
+            const searchType = document.getElementById('searchType').value;
+
+            filtered = mockOrders.filter(o => {
+                const statusOk =
+                    (chkNew && o.status === '신규주문') ||
+                    (chkReady && o.status === '발송준비') ||
+                    (chkCancel && o.status === '취소요청');
+                if (!statusOk) return false;
+
+                const orderDate = toIsoDate(o.order_date);
+                if (dateFrom && orderDate < dateFrom) return false;
+                if (dateTo && orderDate > dateTo) return false;
+
+                if (keyword) {
+                    if (searchType === 'product' && !o.product_name.includes(keyword)) return false;
+                    if (searchType === 'buyer' && !o.buyer_name.includes(keyword)) return false;
+                    if (searchType === 'order_number' && !o.order_number.includes(keyword)) return false;
+                }
+                return true;
+            });
+
+            currentPage = 1;
+            renderTable();
+        }
+
+        function setDateRange(days) {
+            // 기준은 실제 오늘이 아니라 목업 세계의 오늘(MOCK_TODAY).
+            const to = new Date(MOCK_TODAY + 'T00:00:00');
+            const from = new Date(to);
+            from.setDate(from.getDate() - days);
+            document.getElementById('dateTo').value = formatLocalDate(to);
+            document.getElementById('dateFrom').value = formatLocalDate(from);
+        }
+
+        document.getElementById('btnToday').addEventListener('click', () => { setDateRange(0); applyFilters(); });
+        document.getElementById('btnWeek').addEventListener('click', () => { setDateRange(7); applyFilters(); });
+        document.getElementById('btnMonth').addEventListener('click', () => { setDateRange(30); applyFilters(); });
+        document.getElementById('btnSearch').addEventListener('click', applyFilters);
+        document.getElementById('searchKeyword').addEventListener('keydown', e => { if (e.key === 'Enter') applyFilters(); });
+
+        document.getElementById('checkAll').addEventListener('change', function () {
+            document.querySelectorAll('.check-item').forEach(c => c.checked = this.checked);
+        });
+
+        document.getElementById('btnConfirm').addEventListener('click', () => {
+            const checked = document.querySelectorAll('.check-item:checked').length;
+            if (!checked) { alert('발주확인할 주문을 선택하세요.'); return; }
+            alert(`${checked}건의 발주확인이 완료되었습니다.`);
+        });
+
+        document.getElementById('btnDispatch').addEventListener('click', () => {
+            const checked = document.querySelectorAll('.check-item:checked').length;
+            if (!checked) { alert('발송처리할 주문을 선택하세요.'); return; }
+            const missing = Array.from(document.querySelectorAll('tr:has(.check-item:checked) .tracking-input'))
+                .filter(inp => !inp.value.trim()).length;
+            if (missing > 0) { alert(`송장번호가 입력되지 않은 주문이 ${missing}건 있습니다.`); return; }
+            alert(`선택된 ${checked}건의 발송처리를 완료했습니다.`);
+        });
+
+        // 초기 로드: 신규주문 + 발송준비
+        applyFilters();
+    </script>
+</body>
+
+</html>

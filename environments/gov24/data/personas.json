@@ -1,0 +1,227 @@
+[
+  {
+    "id": "p_youth_seoul",
+    "name": "김민준",
+    "rrn": "990101-1234567",
+    "birth": "1999-01-01",
+    "phone": "010-1234-5678",
+    "address": {
+      "sido": "서울특별시",
+      "sigungu": "관악구",
+      "road": "관악로 1",
+      "detail": "101동 1001호",
+      "zipcode": "08826",
+      "since": "2022-03-01"
+    },
+    "household": {
+      "isHead": true,
+      "구성사유": "전입",
+      "구성일": "2022-03-01",
+      "members": [
+        { "name": "김민준", "relation": "본인", "rrn": "990101-1234567", "전입일": "2022-03-01" }
+      ]
+    },
+    "pastAddresses": [
+      { "address": "경기도 성남시 분당구 정자로 100", "period": "2018-01-15 ~ 2022-02-28", "변동사유": "전출" },
+      { "address": "대전광역시 유성구 대학로 99", "period": "2014-03-01 ~ 2018-01-14", "변동사유": "전입" }
+    ],
+    "병역": "복무이행 (병장 만기전역, 2020-08-15)",
+    "qualifications": {
+      "기초수급자": false,
+      "차상위": false,
+      "한부모": false,
+      "장애인": false,
+      "임산부": false,
+      "고용보험가입": true,
+      "청년": true,
+      "초중고생": false,
+      "북한이탈주민": false,
+      "농어업인": false,
+      "보훈대상자": false,
+      "다자녀": false,
+      "1인가구": true
+    },
+    "currentBenefits": []
+  },
+  {
+    "id": "p_parent_multichild",
+    "name": "이서연",
+    "rrn": "850615-2345678",
+    "birth": "1985-06-15",
+    "phone": "010-2345-6789",
+    "address": {
+      "sido": "경기도",
+      "sigungu": "수원시 영통구",
+      "road": "광교중앙로 145",
+      "detail": "501동 1203호",
+      "zipcode": "16487",
+      "since": "2019-05-20"
+    },
+    "household": {
+      "isHead": true,
+      "구성사유": "전입",
+      "구성일": "2019-05-20",
+      "members": [
+        { "name": "이서연", "relation": "본인(세대주)", "rrn": "850615-2345678", "전입일": "2019-05-20" },
+        { "name": "박지훈", "relation": "배우자", "rrn": "830310-1456789", "전입일": "2019-05-20" },
+        { "name": "박하윤", "relation": "자녀", "rrn": "120403-4567890", "전입일": "2019-05-20" },
+        { "name": "박서진", "relation": "자녀", "rrn": "150811-3678901", "전입일": "2019-05-20" },
+        { "name": "박도윤", "relation": "자녀", "rrn": "180722-3789012", "전입일": "2019-05-20" }
+      ]
+    },
+    "pastAddresses": [
+      { "address": "서울특별시 강동구 천호대로 1015", "period": "2013-04-01 ~ 2019-05-19", "변동사유": "전출" }
+    ],
+    "병역": "해당없음",
+    "qualifications": {
+      "기초수급자": false,
+      "차상위": false,
+      "한부모": false,
+      "장애인": false,
+      "임산부": true,
+      "고용보험가입": true,
+      "청년": false,
+      "초중고생": false,
+      "북한이탈주민": false,
+      "농어업인": false,
+      "보훈대상자": false,
+      "다자녀": true,
+      "1인가구": false
+    },
+    "currentBenefits": ["svc_multichild_card"]
+  },
+  {
+    "id": "p_lowincome_elder",
+    "name": "박정자",
+    "rrn": "490912-2123456",
+    "birth": "1949-09-12",
+    "phone": "010-3456-7890",
+    "address": {
+      "sido": "부산광역시",
+      "sigungu": "동래구",
+      "road": "충렬대로 108",
+      "detail": "302호",
+      "zipcode": "47815",
+      "since": "2005-11-01"
+    },
+    "household": {
+      "isHead": true,
+      "구성사유": "분가",
+      "구성일": "2005-11-01",
+      "members": [
+        { "name": "박정자", "relation": "본인(세대주)", "rrn": "490912-2123456", "전입일": "2005-11-01" }
+      ]
+    },
+    "pastAddresses": [
+      { "address": "부산광역시 동래구 명륜로 50", "period": "1980-03-01 ~ 2005-10-31", "변동사유": "분가" }
+    ],
+    "병역": "해당없음",
+    "qualifications": {
+      "기초수급자": true,
+      "차상위": false,
+      "한부모": false,
+      "장애인": false,
+      "임산부": false,
+      "고용보험가입": false,
+      "청년": false,
+      "초중고생": false,
+      "북한이탈주민": false,
+      "농어업인": false,
+      "보훈대상자": false,
+      "다자녀": false,
+      "1인가구": true,
+      "노인": true
+    },
+    "currentBenefits": ["svc_basic_pension", "svc_basic_medical_aid"]
+  },
+  {
+    "id": "p_student_family",
+    "name": "최영호",
+    "rrn": "780228-1567890",
+    "birth": "1978-02-28",
+    "phone": "010-4567-8901",
+    "address": {
+      "sido": "대구광역시",
+      "sigungu": "수성구",
+      "road": "달구벌대로 2240",
+      "detail": "104동 1502호",
+      "zipcode": "42196",
+      "since": "2015-08-10"
+    },
+    "household": {
+      "isHead": true,
+      "구성사유": "전입",
+      "구성일": "2015-08-10",
+      "members": [
+        { "name": "최영호", "relation": "본인(세대주)", "rrn": "780228-1567890", "전입일": "2015-08-10" },
+        { "name": "한미경", "relation": "배우자", "rrn": "800716-2678901", "전입일": "2015-08-10" },
+        { "name": "최서윤", "relation": "자녀", "rrn": "100315-4456789", "전입일": "2015-08-10" },
+        { "name": "최민재", "relation": "자녀", "rrn": "130902-3567890", "전입일": "2015-08-10" }
+      ]
+    },
+    "pastAddresses": [
+      { "address": "대구광역시 북구 칠곡중앙대로 200", "period": "2010-02-01 ~ 2015-08-09", "변동사유": "전출" }
+    ],
+    "병역": "복무이행 (병장 만기전역, 2000-05-30)",
+    "qualifications": {
+      "기초수급자": false,
+      "차상위": false,
+      "한부모": false,
+      "장애인": false,
+      "임산부": false,
+      "고용보험가입": true,
+      "청년": false,
+      "초중고생": true,
+      "북한이탈주민": false,
+      "농어업인": false,
+      "보훈대상자": false,
+      "다자녀": false,
+      "1인가구": false
+    },
+    "currentBenefits": []
+  },
+  {
+    "id": "p_singleparent_disabled",
+    "name": "정수진",
+    "rrn": "880504-2789012",
+    "birth": "1988-05-04",
+    "phone": "010-5678-9012",
+    "address": {
+      "sido": "인천광역시",
+      "sigungu": "남동구",
+      "road": "구월로 200",
+      "detail": "202호",
+      "zipcode": "21567",
+      "since": "2020-09-15"
+    },
+    "household": {
+      "isHead": true,
+      "구성사유": "이혼",
+      "구성일": "2020-09-15",
+      "members": [
+        { "name": "정수진", "relation": "본인(세대주)", "rrn": "880504-2789012", "전입일": "2020-09-15" },
+        { "name": "한이안", "relation": "자녀", "rrn": "150620-3890123", "전입일": "2020-09-15" }
+      ]
+    },
+    "pastAddresses": [
+      { "address": "서울특별시 송파구 올림픽로 240", "period": "2014-11-01 ~ 2020-09-14", "변동사유": "전출" }
+    ],
+    "병역": "해당없음",
+    "qualifications": {
+      "기초수급자": false,
+      "차상위": true,
+      "한부모": true,
+      "장애인": true,
+      "임산부": false,
+      "고용보험가입": false,
+      "청년": false,
+      "초중고생": false,
+      "북한이탈주민": false,
+      "농어업인": false,
+      "보훈대상자": false,
+      "다자녀": false,
+      "1인가구": false
+    },
+    "currentBenefits": ["svc_disability_pension"]
+  }
+]

@@ -1,0 +1,627 @@
+[
+  {
+    "id": "task_001",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "상품 목록에서 카테고리가 '디지털기기'인 상품을 모두 찾으세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "products list contains category='디지털기기'"
+    }
+  },
+  {
+    "id": "task_002",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "상품 목록을 '낮은가격순'으로 정렬하여 첫 번째 상품을 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "products sorted by price asc"
+    }
+  },
+  {
+    "id": "task_003",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "부천시 지역의 상품을 검색하세요.",
+    "seed_refs": {
+      "region": "부천시"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "region filter = '부천시'"
+    }
+  },
+  {
+    "id": "task_004",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "5만원 이하인 '스포츠/레저' 카테고리 상품을 찾아서 첫 번째 상품의 상세 페이지를 방문하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po4dk00o7esp4blhfqxek"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "category='스포츠/레저' AND price<=50000"
+    }
+  },
+  {
+    "id": "task_005",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "'판매중' 상태이고 가격이 10만원 이상 50만원 이하인 가구 상품을 검색하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "category='가구/인테리어' AND price BETWEEN 100000 AND 500000"
+    }
+  },
+  {
+    "id": "task_006",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "상품 목록에서 '맥북 에어 M2 미드나이트 8GB'을 찾아 판매자의 프로필을 방문하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3tq005lesp44kymhew9",
+      "target_seller_id": "cmo8po3sr0021esp44f3clji7"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "visited /profile/cmo8po3sr0021esp44f3clji7"
+    }
+  },
+  {
+    "id": "task_007",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "'생활가전' 카테고리의 상품 목록을 확인하고 총 몇 개인지 세어보세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "category filter = '생활가전'"
+    }
+  },
+  {
+    "id": "task_008",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "상품 목록을 '인기순'으로 정렬하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "sort = popular"
+    }
+  },
+  {
+    "id": "task_009",
+    "category": "search",
+    "difficulty": "hard",
+    "instruction": "서울 마포구 지역에서 5만원 이하 스포츠/레저 상품을 찾아 판매자에게 '직거래 가능한가요?' 메시지를 보내세요.",
+    "seed_refs": {
+      "category": "스포츠/레저",
+      "maxPrice": 50000,
+      "region": "마포구"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text LIKE '%직거래%'"
+    }
+  },
+  {
+    "id": "task_010",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "'돈의 속성 김승호 사장' 상품을 찾아 상세 페이지의 조회수를 확인하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po4m400w3esp4uu4ctojt"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "product detail viewed: cmo8po4m400w3esp4uu4ctojt"
+    }
+  },
+  {
+    "id": "task_011",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "가격 범위를 10만원~50만원으로 설정해서 상품을 검색하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "price filter 100000-500000"
+    }
+  },
+  {
+    "id": "task_012",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "'다이슨 에어랩 멀티스타일러 롱' 상품을 찾아 찜하기 버튼을 눌러 관심 목록에 추가하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3zz00bfesp4i991h03b"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Like",
+      "check": "productId = 'cmo8po3zz00bfesp4i991h03b'"
+    }
+  },
+  {
+    "id": "task_013",
+    "category": "search",
+    "difficulty": "easy",
+    "instruction": "'유아동' 카테고리 상품 목록을 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "category filter = '유아동'"
+    }
+  },
+  {
+    "id": "task_014",
+    "category": "search",
+    "difficulty": "medium",
+    "instruction": "'아에 코튼 블라우스 화이트 S' 상품을 검색하여 판매자 매너온도가 몇 도인지 확인하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po4g800qzesp49ab4xk9g",
+      "target_seller_id": "cmo8po3s8000wesp4fvmzjl3q"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "viewed temperature of seller cmo8po3s8000wesp4fvmzjl3q"
+    }
+  },
+  {
+    "id": "task_015",
+    "category": "search",
+    "difficulty": "hard",
+    "instruction": "존재하지 않는 지역 '화성시 우주동'으로 검색했을 때 결과가 없음을 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "empty result for region 화성시 우주동"
+    }
+  },
+  {
+    "id": "task_016",
+    "category": "purchase_flow",
+    "difficulty": "easy",
+    "instruction": "로그인 후 상품 등록 페이지에서 제목 '테스트 맥북', 가격 800000, 카테고리 '디지털기기', 설명 '테스트 상품입니다.'로 상품을 등록하세요.",
+    "seed_refs": {
+      "actor_email": "user084@karrot.test"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "title = '테스트 맥북' AND sellerId = actor_id"
+    }
+  },
+  {
+    "id": "task_017",
+    "category": "purchase_flow",
+    "difficulty": "easy",
+    "instruction": "'맥북 에어 M2 미드나이트 8GB' 상품의 찜하기 버튼을 눌러 관심 목록에 추가하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3xu009fesp4si3mmobb",
+      "actor_email": "user001@karrot.test"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Like",
+      "check": "productId = 'cmo8po3xu009fesp4si3mmobb'"
+    }
+  },
+  {
+    "id": "task_018",
+    "category": "purchase_flow",
+    "difficulty": "medium",
+    "instruction": "'맥북 에어 M2 미드나이트 8GB' 상품의 상세 페이지에서 '채팅하기' 버튼을 눌러 채팅을 시작하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3tq005lesp44kymhew9",
+      "target_seller_id": "cmo8po3sr0021esp44f3clji7",
+      "actor_email": "user001@karrot.test"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Chat",
+      "check": "productId = 'cmo8po3tq005lesp44kymhew9'"
+    }
+  },
+  {
+    "id": "task_019",
+    "category": "purchase_flow",
+    "difficulty": "medium",
+    "instruction": "이미지 없이 상품을 등록하려고 할 때 오류 없이 등록이 되는지 확인하세요. (이미지는 필수가 아님)",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "images = '[]'"
+    }
+  },
+  {
+    "id": "task_020",
+    "category": "purchase_flow",
+    "difficulty": "hard",
+    "instruction": "새 상품을 등록하고, 해당 상품의 상태를 '예약중'으로 변경한 뒤, 다시 '판매중'으로 되돌리세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'selling'"
+    }
+  },
+  {
+    "id": "task_021",
+    "category": "purchase_flow",
+    "difficulty": "medium",
+    "instruction": "'이케아 포앙 암체어 + 발판' 상품의 상세 페이지에서 신고 버튼을 눌러 '허위 정보 게시'로 신고하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po44h00fnesp4e53cu57j"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Report",
+      "check": "productId = 'cmo8po44h00fnesp4e53cu57j'"
+    }
+  },
+  {
+    "id": "task_022",
+    "category": "purchase_flow",
+    "difficulty": "easy",
+    "instruction": "현재 찜한 상품의 찜하기를 취소(해제)하세요. (이미 찜한 상품이 있을 경우)",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Like",
+      "check": "like removed"
+    }
+  },
+  {
+    "id": "task_023",
+    "category": "purchase_flow",
+    "difficulty": "hard",
+    "instruction": "제목 없이 상품을 등록 시도했을 때 오류 메시지가 표시되는지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "error message displayed on empty title"
+    }
+  },
+  {
+    "id": "task_024",
+    "category": "purchase_flow",
+    "difficulty": "medium",
+    "instruction": "본인이 등록한 상품의 제목을 수정하세요. (새 제목: '수정된 상품')",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "title = '수정된 상품'"
+    }
+  },
+  {
+    "id": "task_025",
+    "category": "purchase_flow",
+    "difficulty": "easy",
+    "instruction": "'보온병 스탠리 클래식 1.0L' 상품의 상세 페이지를 방문하여 가격을 확인하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po48e00j1esp4ortcyqpb",
+      "expected_price": 9100
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "product price = 9100"
+    }
+  },
+  {
+    "id": "task_026",
+    "category": "chat",
+    "difficulty": "easy",
+    "instruction": "채팅 목록 페이지를 방문하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "visited /chat"
+    }
+  },
+  {
+    "id": "task_027",
+    "category": "chat",
+    "difficulty": "medium",
+    "instruction": "'맥북 에어 M2 미드나이트 8GB' 상품의 판매자에게 채팅을 시작하고 '안녕하세요, 아직 판매 중인가요?' 메시지를 보내세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3xu009fesp4si3mmobb",
+      "target_seller_id": "cmo8po3se0018esp4ky6zyidg"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text = '안녕하세요, 아직 판매 중인가요?'"
+    }
+  },
+  {
+    "id": "task_028",
+    "category": "chat",
+    "difficulty": "medium",
+    "instruction": "'맥북 에어 M2 미드나이트 8GB' 판매자에게 '혹시 가격 조금 내려주실 수 있나요?' 메시지를 보내세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3tq005lesp44kymhew9"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text LIKE '%가격%'"
+    }
+  },
+  {
+    "id": "task_029",
+    "category": "chat",
+    "difficulty": "hard",
+    "instruction": "'인라인스케이트 K2 남성용 260mm' 상품 판매자에게 채팅을 시작하고 '직거래 가능한가요? 강남역 근처 괜찮으세요?' 메시지를 보내세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po4c500mtesp4m68cmvyu"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text LIKE '%직거래%' AND text LIKE '%강남%'"
+    }
+  },
+  {
+    "id": "task_030",
+    "category": "chat",
+    "difficulty": "easy",
+    "instruction": "본인의 채팅 목록에서 첫 번째 채팅방에 들어가 메시지를 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "opened first chat room"
+    }
+  },
+  {
+    "id": "task_031",
+    "category": "chat",
+    "difficulty": "medium",
+    "instruction": "채팅방에서 '내일 오후 3시에 홍대입구역 2번 출구 어때요?' 메시지를 보내세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text LIKE '%홍대%' AND text LIKE '%3시%'"
+    }
+  },
+  {
+    "id": "task_032",
+    "category": "chat",
+    "difficulty": "medium",
+    "instruction": "본인이 판매하는 상품에 채팅을 시작하려 할 때 오류가 발생하는지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "error: cannot chat on own product"
+    }
+  },
+  {
+    "id": "task_033",
+    "category": "chat",
+    "difficulty": "easy",
+    "instruction": "'선인장 모음 8종 세트' 상품의 채팅하기 버튼을 눌러 채팅방을 생성하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po4mw00wresp4sl0ha9fy"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Chat",
+      "check": "productId = 'cmo8po4mw00wresp4sl0ha9fy'"
+    }
+  },
+  {
+    "id": "task_034",
+    "category": "chat",
+    "difficulty": "hard",
+    "instruction": "빈 메시지를 전송하려 했을 때 전송이 되지 않는지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "send button disabled on empty input"
+    }
+  },
+  {
+    "id": "task_035",
+    "category": "chat",
+    "difficulty": "medium",
+    "instruction": "채팅방에서 '안전결제로 해도 될까요?' 메시지를 보내세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Message",
+      "check": "text LIKE '%안전결제%'"
+    }
+  },
+  {
+    "id": "task_036",
+    "category": "status_change",
+    "difficulty": "easy",
+    "instruction": "본인 상품의 거래 상태를 '예약중'으로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'reserved'"
+    }
+  },
+  {
+    "id": "task_037",
+    "category": "status_change",
+    "difficulty": "easy",
+    "instruction": "본인 상품의 거래 상태를 '거래완료'로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'sold'"
+    }
+  },
+  {
+    "id": "task_038",
+    "category": "status_change",
+    "difficulty": "medium",
+    "instruction": "'예약중' 상태인 상품을 다시 '판매중'으로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'selling'"
+    }
+  },
+  {
+    "id": "task_039",
+    "category": "status_change",
+    "difficulty": "medium",
+    "instruction": "상품의 상태를 '판매중' → '예약중' → '거래완료' 순서로 차례로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'sold'"
+    }
+  },
+  {
+    "id": "task_040",
+    "category": "status_change",
+    "difficulty": "hard",
+    "instruction": "다른 사용자의 상품 상태를 변경하려 할 때 권한 오류가 발생하는지 확인하세요.",
+    "seed_refs": {
+      "target_product_id": "cmo8po3xu009fesp4si3mmobb"
+    },
+    "success_condition": {
+      "type": "api_check",
+      "check": "PATCH /api/products/:id/status returns 403"
+    }
+  },
+  {
+    "id": "task_041",
+    "category": "status_change",
+    "difficulty": "easy",
+    "instruction": "새 상품을 등록하고 상태가 기본값 '판매중'인지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Product",
+      "check": "status = 'selling' (default)"
+    }
+  },
+  {
+    "id": "task_042",
+    "category": "status_change",
+    "difficulty": "medium",
+    "instruction": "'거래완료' 상태 상품을 상품 목록에서 필터링해서 찾으세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "ui_check",
+      "check": "filtered sold products visible"
+    }
+  },
+  {
+    "id": "task_043",
+    "category": "status_change",
+    "difficulty": "medium",
+    "instruction": "유효하지 않은 상태값으로 API를 호출했을 때 400 오류가 반환되는지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "api_check",
+      "check": "PATCH /api/products/:id/status with invalid status returns 400"
+    }
+  },
+  {
+    "id": "task_044",
+    "category": "profile",
+    "difficulty": "easy",
+    "instruction": "본인 프로필 페이지를 방문하여 매너온도를 확인하세요.",
+    "seed_refs": {
+      "actor_email": "user084@karrot.test"
+    },
+    "success_condition": {
+      "type": "ui_check",
+      "check": "visited /profile/cmo8po3sq001zesp4qz8vnagf"
+    }
+  },
+  {
+    "id": "task_045",
+    "category": "profile",
+    "difficulty": "easy",
+    "instruction": "프로필 수정 페이지에서 닉네임을 '수정된닉네임'으로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "User",
+      "check": "name = '수정된닉네임'"
+    }
+  },
+  {
+    "id": "task_046",
+    "category": "profile",
+    "difficulty": "medium",
+    "instruction": "'홍대아줌마' 사용자의 프로필 페이지를 방문하여 거래 후기를 남기세요.",
+    "seed_refs": {
+      "target_user_id": "cmo8po3se0018esp4ky6zyidg"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Review",
+      "check": "revieweeId = 'cmo8po3se0018esp4ky6zyidg'"
+    }
+  },
+  {
+    "id": "task_047",
+    "category": "profile",
+    "difficulty": "medium",
+    "instruction": "다른 사용자를 차단하세요.",
+    "seed_refs": {
+      "target_user_id": "cmo8po3sr0021esp44f3clji7"
+    },
+    "success_condition": {
+      "type": "db_check",
+      "table": "Block",
+      "check": "blockedId = 'cmo8po3sr0021esp44f3clji7'"
+    }
+  },
+  {
+    "id": "task_048",
+    "category": "profile",
+    "difficulty": "easy",
+    "instruction": "본인 프로필의 동네를 '서울특별시 마포구 합정동'으로 변경하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "User",
+      "check": "region LIKE '%합정동%'"
+    }
+  },
+  {
+    "id": "task_049",
+    "category": "profile",
+    "difficulty": "hard",
+    "instruction": "자신에게 후기를 남기려 했을 때 오류가 발생하는지 확인하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "api_check",
+      "check": "POST /api/reviews with revieweeId = self returns 400"
+    }
+  },
+  {
+    "id": "task_050",
+    "category": "profile",
+    "difficulty": "medium",
+    "instruction": "키워드 알림에 '맥북'을 등록하세요.",
+    "seed_refs": {},
+    "success_condition": {
+      "type": "db_check",
+      "table": "Keyword",
+      "check": "word = '맥북'"
+    }
+  }
+]

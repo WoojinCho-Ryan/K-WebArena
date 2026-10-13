@@ -1,0 +1,4 @@
+# keep pre-anonymization backups out of any image
+**/*.bak*
+**/*backup*
+**/*BEFORE*

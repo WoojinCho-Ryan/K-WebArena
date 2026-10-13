@@ -1,0 +1,10 @@
+agent:
+  model: gpt-4o
+  temperature: 0.0
+  observation_modes:
+    - screenshot
+    - axtree
+  max_tokens: 4096
+
+run:
+  agent: openai

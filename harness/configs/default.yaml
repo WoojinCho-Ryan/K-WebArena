@@ -1,0 +1,28 @@
+run:
+  task_path: tasks/task_examples.json
+  parallel: 1
+  max_steps: 30
+  timeout: 300
+  results_dir: results
+
+agent:
+  model: claude-sonnet-4-20250514
+  temperature: 0.0
+  observation_modes:
+    - screenshot
+    - axtree
+  max_tokens: 4096
+
+env:
+  mysql_host: localhost
+  mysql_port: 3306
+  mysql_db: gnuboard
+  mysql_user: gnuboard_user
+  mysql_password: gnuboard_password
+  headless: true
+  viewport_width: 1280
+  viewport_height: 720
+
+eval:
+  judge_model: google/gemini-2.5-flash
+  fuzzy_threshold: 0.8

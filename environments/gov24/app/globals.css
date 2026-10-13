@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: #222222;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+@layer components {
+  /* 정부24 특유의 좌측-라벨 / 우측-입력 테이블형 폼 */
+  .gov-form-table {
+    @apply w-full border-t-2 border-gov text-[14px];
+  }
+  .gov-form-table > .row {
+    @apply flex border-b border-gov-line;
+  }
+  .gov-form-table > .row > .label {
+    @apply w-[200px] shrink-0 bg-[#F7F9FC] border-r border-gov-line px-4 py-3 font-medium text-gov-ink;
+  }
+  .gov-form-table > .row > .value {
+    @apply flex-1 px-4 py-3 bg-white;
+  }
+  .gov-required::after {
+    content: ' *';
+    color: #d9252a;
+  }
+  .gov-btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm bg-gov px-5 py-2 text-white font-medium hover:bg-gov-dark disabled:bg-gov-subtle disabled:cursor-not-allowed;
+  }
+  .gov-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-sm border border-gov-line bg-white px-5 py-2 text-gov-ink hover:bg-gov-bg;
+  }
+  .gov-section {
+    @apply mt-6 mb-2 text-lg font-semibold text-gov-ink border-l-4 border-gov pl-3;
+  }
+  .gov-input {
+    @apply border border-gov-line px-3 py-1.5 text-[14px] focus:outline-none focus:border-gov;
+  }
+  .gov-radio-group {
+    @apply flex flex-wrap gap-x-5 gap-y-2;
+  }
+  .gov-checkbox-group {
+    @apply flex flex-col gap-2;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "naver-map-clone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Naver Map clone with server-side auth",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

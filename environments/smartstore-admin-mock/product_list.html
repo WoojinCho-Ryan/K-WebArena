@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상품 조회/수정 - 스마트스토어센터</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>스마트스토어 센터</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="icon">⌂</i> 홈
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">▦</i> 상품관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="product_list.html">상품 조회/수정</a></li>
+                            <li><a href="product_register.html">상품 등록</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">🧾</i> 판매관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="order_check.html">발주(주문)확인/발송관리</a></li>
+                            <li><a href="order_delivery.html">배송현황 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">✉</i> 문의/리뷰관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="cs_inquiry.html">고객 문의 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">💰</i> 정산관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="settlement.html">정산내역</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="메뉴 열기/닫기">☰</button>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <span class="store-name">테스트스토어(TEST)</span>
+                        <span class="user-role">판매자</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">상품 조회/수정</h1>
+                </div>
+
+                <div class="search-filter-box">
+                    <div class="filter-row">
+                        <div class="filter-label">검색어</div>
+                        <div class="filter-content">
+                            <select id="searchType" class="form-control" style="width: 170px;">
+                                <option value="product_name">상품명</option>
+                                <option value="product_number">상품번호</option>
+                                <option value="brand">브랜드</option>
+                            </select>
+                            <input type="text" id="searchInput" class="form-control flex-1" placeholder="검색어를 입력해 주세요.">
+                            <select id="sortSelect" class="form-control" style="width: 170px;">
+                                <option value="latest">최신 등록순</option>
+                                <option value="price_desc">판매가 높은순</option>
+                                <option value="price_asc">판매가 낮은순</option>
+                                <option value="reviews_desc">리뷰 많은순</option>
+                                <option value="rating_desc">평점 높은순</option>
+                                <option value="title_asc">상품명 가나다순</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">카테고리</div>
+                        <div class="filter-content">
+                            <select id="category1" class="form-control" style="width: 180px;">
+                                <option value="">대분류 전체</option>
+                            </select>
+                            <select id="category2" class="form-control" style="width: 180px;">
+                                <option value="">중분류 전체</option>
+                            </select>
+                            <select id="category3" class="form-control" style="width: 180px;">
+                                <option value="">소분류 전체</option>
+                            </select>
+                            <select id="category4" class="form-control" style="width: 220px;">
+                                <option value="">세분류 전체</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-label">판매상태</div>
+                        <div class="filter-content checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" class="status-filter" value="판매중" checked> 판매중</label>
+                            <label class="checkbox-label"><input type="checkbox" class="status-filter" value="품절" checked> 품절</label>
+                            <label class="checkbox-label"><input type="checkbox" class="status-filter" value="판매중지" checked> 판매중지</label>
+                            <label class="checkbox-label"><input type="checkbox" class="status-filter" value="전시중지" checked> 전시중지</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button class="btn btn-outline" style="width: 100px;" id="btnReset">초기화</button>
+                        <button class="btn btn-primary" style="width: 100px;" id="btnSearch">검색</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div style="font-size: 13px;">총 <strong id="totalCount"
+                            style="color:var(--primary-color);">0</strong>건</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-sm btn-outline" id="bulkOnSale">선택 상품 판매중</button>
+                        <button class="btn btn-sm btn-outline" id="bulkSoldOut">선택 상품 품절</button>
+                        <button class="btn btn-sm btn-outline" id="bulkDisplayStop">선택 상품 전시중지</button>
+                        <button class="btn btn-sm btn-primary" onclick="location.href='product_register.html'">상품 등록</button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;"><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
+                                <th style="width: 110px;">상품번호</th>
+                                <th style="width: 90px;">판매상태</th>
+                                <th>상품명</th>
+                                <th style="width: 180px;">카테고리</th>
+                                <th style="width: 120px;">판매가</th>
+                                <th style="width: 110px;">리뷰/평점</th>
+                                <th style="width: 160px;">옵션</th>
+                                <th style="width: 100px;">등록일</th>
+                                <th style="width: 90px;">관리</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productListBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="pagination" style="display: flex; justify-content: center; gap: 4px; margin-top: 20px;"></div>
+            </main>
+        </div>
+    </div>
+
+    <script src="mockData.js"></script>
+    <script src="mockStore.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const ITEMS_PER_PAGE = 12;
+        const store = window.smartstoreStore;
+        const state = {
+            filtered: [],
+            currentPage: 1,
+        };
+
+        const tbody = document.getElementById('productListBody');
+        const countLabel = document.getElementById('totalCount');
+        const pagination = document.getElementById('pagination');
+
+        function formatPrice(price) {
+            return Number(price || 0).toLocaleString('ko-KR') + '원';
+        }
+
+        function categoryText(product) {
+            return [product.category1, product.category2, product.category3, product.category4]
+                .filter(Boolean)
+                .join(' > ');
+        }
+
+        function renderCategoryOptions(select, values, placeholder, selectedValue) {
+            select.innerHTML = [`<option value="">${placeholder}</option>`]
+                .concat(values.map((value) => `<option value="${value}">${value}</option>`))
+                .join('');
+            if (selectedValue) select.value = selectedValue;
+        }
+
+        function syncCategorySelects(selected = {}) {
+            const category1Select = document.getElementById('category1');
+            const category2Select = document.getElementById('category2');
+            const category3Select = document.getElementById('category3');
+            const category4Select = document.getElementById('category4');
+
+            renderCategoryOptions(category1Select, store.getCategoryChildren([]), '대분류 전체', selected.category1);
+            renderCategoryOptions(category2Select, store.getCategoryChildren([category1Select.value]), '중분류 전체', selected.category2);
+            renderCategoryOptions(category3Select, store.getCategoryChildren([category1Select.value, category2Select.value]), '소분류 전체', selected.category3);
+            renderCategoryOptions(category4Select, store.getCategoryChildren([category1Select.value, category2Select.value, category3Select.value]), '세분류 전체', selected.category4);
+        }
+
+        function getSelectedStatuses() {
+            return Array.from(document.querySelectorAll('.status-filter:checked')).map((input) => input.value);
+        }
+
+        function applyFilters() {
+            state.filtered = store.searchProducts({
+                searchType: document.getElementById('searchType').value,
+                keyword: document.getElementById('searchInput').value,
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+                category3: document.getElementById('category3').value,
+                category4: document.getElementById('category4').value,
+                statuses: getSelectedStatuses(),
+                sort: document.getElementById('sortSelect').value,
+            });
+            state.currentPage = 1;
+            renderTable();
+        }
+
+        function renderPagination() {
+            pagination.innerHTML = '';
+            const totalPages = Math.ceil(state.filtered.length / ITEMS_PER_PAGE);
+            if (totalPages <= 1) return;
+
+            const startPage = Math.max(1, state.currentPage - 4);
+            const endPage = Math.min(totalPages, startPage + 8);
+
+            if (state.currentPage > 1) {
+                const prevButton = document.createElement('button');
+                prevButton.className = 'btn btn-sm btn-outline';
+                prevButton.innerText = '<';
+                prevButton.onclick = () => {
+                    state.currentPage -= 1;
+                    renderTable();
+                };
+                pagination.appendChild(prevButton);
+            }
+
+            for (let page = startPage; page <= endPage; page += 1) {
+                const button = document.createElement('button');
+                button.className = `btn btn-sm ${page === state.currentPage ? 'btn-primary' : 'btn-outline'}`;
+                button.innerText = page;
+                button.onclick = () => {
+                    state.currentPage = page;
+                    renderTable();
+                };
+                pagination.appendChild(button);
+            }
+
+            if (state.currentPage < totalPages) {
+                const nextButton = document.createElement('button');
+                nextButton.className = 'btn btn-sm btn-outline';
+                nextButton.innerText = '>';
+                nextButton.onclick = () => {
+                    state.currentPage += 1;
+                    renderTable();
+                };
+                pagination.appendChild(nextButton);
+            }
+        }
+
+        function renderTable() {
+            countLabel.innerText = state.filtered.length;
+            const start = (state.currentPage - 1) * ITEMS_PER_PAGE;
+            const currentData = state.filtered.slice(start, start + ITEMS_PER_PAGE);
+
+            if (!currentData.length) {
+                tbody.innerHTML = '<tr><td colspan="10" style="padding: 40px; text-align: center; color: #777;">검색 결과가 없습니다.</td></tr>';
+                pagination.innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = currentData.map((product) => {
+                const status = store.currentStatus(product);
+                const imageMarkup = product.imageUrl
+                    ? `<img src="${product.imageUrl}" alt="${product.title}" style="width:40px; height:40px; object-fit:cover; border-radius:4px; border:1px solid #eee;">`
+                    : '<div style="background:#eee; width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:10px; color:#999;">이미지<br>없음</div>';
+                return `
+                    <tr>
+                        <td><input type="checkbox" class="check-item" data-product-id="${product.productId}" aria-label="상품 선택"></td>
+                        <td>${product.productId}</td>
+                        <td><span style="color:${status.color}; font-weight:600;">${status.label}</span></td>
+                        <td>
+                            <div class="product-cell">
+                                ${imageMarkup}
+                                <div class="text-left" style="flex:1;">
+                                    <a href="product_register.html?productId=${encodeURIComponent(product.productId)}" style="font-weight:600;">${product.title}</a>
+                                    <div style="font-size: 11px; color: #777; margin-top: 4px;">브랜드: ${product.brand || '-'} / 상품코드: ${product.productId}</div>
+                                    <div style="font-size: 11px; color: #777; margin-top: 2px;">전시상태: ${product.displayStatus} / 판매상태: ${product.saleStatus}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-left" style="font-size:12px;">${categoryText(product) || '-'}</td>
+                        <td style="text-align:right; padding-right: 16px; font-weight: 600;">${formatPrice(product.price)}</td>
+                        <td>${product.reviewCount}건 / ${product.reviewAverage.toFixed(1)}</td>
+                        <td class="text-left" style="font-size:12px;">${store.optionSummary(product)}</td>
+                        <td>${product.registeredAt}</td>
+                        <td><a class="btn btn-sm btn-outline" href="product_register.html?productId=${encodeURIComponent(product.productId)}">수정</a></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('checkAll').checked = false;
+            renderPagination();
+        }
+
+        function getSelectedProductIds() {
+            return Array.from(document.querySelectorAll('.check-item:checked')).map((input) => input.dataset.productId);
+        }
+
+        function bulkUpdate(updates, message) {
+            const productIds = getSelectedProductIds();
+            if (!productIds.length) {
+                alert('먼저 상품을 선택해 주세요.');
+                return;
+            }
+            store.updateProductsStatus(productIds, updates);
+            alert(message);
+            applyFilters();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchType').value = 'product_name';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'latest';
+            document.querySelectorAll('.status-filter').forEach((input) => {
+                input.checked = true;
+            });
+            syncCategorySelects();
+            applyFilters();
+        }
+
+        function applyQueryPreset() {
+            const params = new URLSearchParams(window.location.search);
+            const searchType = params.get('searchType');
+            const keyword = params.get('keyword');
+            if (searchType) document.getElementById('searchType').value = searchType;
+            if (keyword) document.getElementById('searchInput').value = keyword;
+        }
+
+        document.getElementById('category1').addEventListener('change', () => {
+            syncCategorySelects({ category1: document.getElementById('category1').value });
+        });
+        document.getElementById('category2').addEventListener('change', () => {
+            syncCategorySelects({
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+            });
+        });
+        document.getElementById('category3').addEventListener('change', () => {
+            syncCategorySelects({
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+                category3: document.getElementById('category3').value,
+            });
+        });
+
+        document.getElementById('btnSearch').addEventListener('click', applyFilters);
+        document.getElementById('btnReset').addEventListener('click', resetFilters);
+        document.getElementById('checkAll').addEventListener('change', function () {
+            document.querySelectorAll('.check-item').forEach((checkbox) => {
+                checkbox.checked = this.checked;
+            });
+        });
+        document.getElementById('bulkOnSale').addEventListener('click', () => {
+            bulkUpdate({ saleStatus: '판매중', displayStatus: '전시중' }, '선택한 상품을 판매중으로 변경했습니다.');
+        });
+        document.getElementById('bulkSoldOut').addEventListener('click', () => {
+            bulkUpdate({ saleStatus: '품절', displayStatus: '전시중' }, '선택한 상품을 품절로 변경했습니다.');
+        });
+        document.getElementById('bulkDisplayStop').addEventListener('click', () => {
+            bulkUpdate({ displayStatus: '전시중지', saleStatus: '판매중지' }, '선택한 상품을 전시중지로 변경했습니다.');
+        });
+
+        syncCategorySelects();
+        applyQueryPreset();
+        applyFilters();
+    </script>
+</body>
+
+</html>

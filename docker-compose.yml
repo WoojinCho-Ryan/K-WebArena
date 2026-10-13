@@ -1,0 +1,94 @@
+# K-WebArena: the six environments. Start with:  docker compose up -d --build
+# Ports: alltime 5173, karrot 8081, naver_map 8082, naver_shopping 8083, smartstore 8084, gov24 8086.
+# Credentials are local to the compose network and exist only for the sandboxes.
+
+services:
+  mariadb:  # backs the course-platform environment (alltime); tables are created and seeded on first start
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: gnuboard
+      MYSQL_USER: gnuboard_user
+      MYSQL_PASSWORD: gnuboard_password
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ugnuboard_user", "-pgnuboard_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  alltime_mock:
+    build: ./environments/alltime-mock
+    ports: ["5173:5173"]
+    environment:
+      DB_HOST: mariadb
+      DB_USER: gnuboard_user
+      DB_PASS: gnuboard_password
+      DB_NAME: gnuboard
+      PORT: "5173"
+      BENCHMARK_RESET_TOKEN: ${BENCHMARK_RESET_TOKEN:-benchmark-reset-2024}
+    volumes:
+      - ./environments/alltime-mock/public/lecture_reviews_data.json:/app/static/lecture_reviews_data.json:ro
+      - ./environments/alltime-mock/public/timetable_data.json:/app/static/timetable_data.json:ro
+    depends_on:
+      mariadb: {condition: service_healthy}
+
+  karrot_db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: karrot_market
+      POSTGRES_USER: karrot_user
+      POSTGRES_PASSWORD: karrot_password
+    volumes:
+      - karrot_db_data:/var/lib/postgresql/data
+      # schema + seed data, loaded once when the volume is created
+      - ./environments/karrot_market/prisma/dump.sql:/docker-entrypoint-initdb.d/01-dump.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karrot_user -d karrot_market"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  karrot_market:
+    build: ./environments/karrot_market
+    ports: ["8081:3000"]
+    environment:
+      DATABASE_URL: postgresql://karrot_user:karrot_password@karrot_db:5432/karrot_market
+      NEXTAUTH_SECRET: sandbox-only-secret
+      NEXTAUTH_URL: http://localhost:8081
+      BENCHMARK_RESET_TOKEN: ${BENCHMARK_RESET_TOKEN:-benchmark-reset-2024}
+      # The generated seller (tasks that negotiate or chat with a seller) calls a Gemini model on Vertex AI.
+      # Set these and mount application-default credentials (see README); without them only those tasks cannot run.
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      GOOGLE_CLOUD_LOCATION: ${GOOGLE_CLOUD_LOCATION:-us-central1}
+      SELLER_AI_MODEL: ${SELLER_AI_MODEL:-gemini-2.5-flash}
+      GOOGLE_APPLICATION_CREDENTIALS: /run/gcloud/application_default_credentials.json
+    # volumes:
+    #   - ${GCLOUD_ADC:-/dev/null}:/run/gcloud/application_default_credentials.json:ro
+    depends_on:
+      karrot_db: {condition: service_healthy}
+
+  naver_map:
+    build: ./environments/naver-map-clone
+    ports: ["8082:80"]
+
+  naver_shopping:
+    build: ./environments/naver-shopping-clone
+    ports: ["8083:80"]
+
+  smartstore_admin:
+    build: ./environments/smartstore-admin-mock
+    ports: ["8084:7860"]
+
+  gov24:
+    build: ./environments/gov24
+    ports: ["8086:8086"]
+    environment:
+      BENCHMARK_RESET_TOKEN: ${BENCHMARK_RESET_TOKEN:-benchmark-reset-2024}
+      GOV24_SANDBOX_BANNER: ${GOV24_SANDBOX_BANNER:-1}
+
+volumes:
+  mariadb_data:
+  karrot_db_data:

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "info_passport_fee",
+    "kind": "정보",
+    "title": "여권 발급 수수료",
+    "keywords": ["여권", "수수료", "발급", "갱신", "재발급"],
+    "snippet": "전자여권(58면) 53,000원, 전자여권(26면) 50,000원, 단수여권 20,000원",
+    "answer": "10년 복수여권 58면 53,000원, 26면 50,000원, 단수여권은 20,000원입니다. 만 18세 미만은 25,000~45,000원으로 할인됩니다.",
+    "source": "외교부",
+    "href": null
+  },
+  {
+    "id": "info_passport_period",
+    "kind": "정보",
+    "title": "여권 발급 처리 기간",
+    "keywords": ["여권", "처리", "기간", "발급일"],
+    "snippet": "전자여권 4영업일, 비전자여권 1영업일",
+    "answer": "전자여권은 신청 후 4영업일, 비전자여권은 1영업일 내에 발급됩니다. 우편 수령 시 추가 1~2일 소요.",
+    "source": "외교부",
+    "href": null
+  },
+  {
+    "id": "info_moveIn_deadline",
+    "kind": "정보",
+    "title": "전입신고 기한 및 과태료",
+    "keywords": ["전입신고", "과태료", "기한", "이사"],
+    "snippet": "이사 후 14일 이내. 미신고 시 5만원 이하 과태료.",
+    "answer": "전입신고는 새 주소로 이사한 날부터 14일 이내에 해야 하며, 정당한 사유 없이 신고하지 않으면 5만원 이하의 과태료가 부과됩니다.",
+    "source": "행정안전부",
+    "href": "/minwon/move-in"
+  },
+  {
+    "id": "info_moveIn_processing",
+    "kind": "정보",
+    "title": "전입신고 처리기간",
+    "keywords": ["전입신고", "처리", "기간", "즉시"],
+    "snippet": "온라인 신청 시 즉시 처리 (영업일 기준)",
+    "answer": "정부24 온라인 전입신고는 영업일 기준 즉시 처리되며, 처리 결과는 신청인의 휴대전화로 통보됩니다.",
+    "source": "행정안전부",
+    "href": "/minwon/move-in"
+  },
+  {
+    "id": "info_resident_copy_fee",
+    "kind": "정보",
+    "title": "주민등록 등본·초본 발급 수수료",
+    "keywords": ["주민등록", "등본", "초본", "수수료", "비용"],
+    "snippet": "인터넷 발급 무료, 방문 발급 400원",
+    "answer": "정부24 인터넷 발급은 무료, 동주민센터·무인발급기 방문 시 1통당 400원입니다.",
+    "source": "행정안전부",
+    "href": "/minwon/resident-copy"
+  },
+  {
+    "id": "info_birth_deadline",
+    "kind": "정보",
+    "title": "출생신고 기한",
+    "keywords": ["출생신고", "기한", "신생아", "출산"],
+    "snippet": "출생일로부터 1개월 이내. 미신고 시 5만원 이하 과태료.",
+    "answer": "출생신고는 자녀가 태어난 날부터 1개월 이내에 해야 합니다. 기한을 넘기면 5만원 이하의 과태료가 부과됩니다.",
+    "source": "법무부",
+    "href": null
+  },
+  {
+    "id": "info_driver_license_renewal",
+    "kind": "정보",
+    "title": "운전면허 갱신 주기",
+    "keywords": ["운전면허", "갱신", "주기", "적성검사"],
+    "snippet": "1종·2종 모두 10년 주기. 75세 이상은 3년.",
+    "answer": "1종 및 2종 운전면허 갱신 주기는 10년입니다. 단, 65세 이상 74세 이하는 5년, 75세 이상은 3년 주기입니다.",
+    "source": "도로교통공단",
+    "href": null
+  },
+  {
+    "id": "info_lost_id_card",
+    "kind": "정보",
+    "title": "주민등록증 분실 재발급",
+    "keywords": ["주민등록증", "분실", "재발급", "분실신고"],
+    "snippet": "동주민센터 방문 또는 정부24 신청, 수수료 5,000원",
+    "answer": "분실 시 가까운 동주민센터에 방문하거나 정부24에서 신청할 수 있습니다. 재발급 수수료는 5,000원이며 약 2~3주 소요됩니다.",
+    "source": "행정안전부",
+    "href": null
+  },
+  {
+    "id": "info_family_relation_cert",
+    "kind": "정보",
+    "title": "가족관계증명서 발급",
+    "keywords": ["가족관계", "증명서", "발급"],
+    "snippet": "정부24 또는 대법원 가족관계등록시스템에서 발급",
+    "answer": "정부24 또는 대법원 가족관계등록시스템에서 본인·배우자·직계존비속 등의 가족관계증명서를 발급받을 수 있습니다. 인터넷 발급 무료.",
+    "source": "법무부",
+    "href": null
+  },
+  {
+    "id": "info_health_insurance",
+    "kind": "정보",
+    "title": "건강보험 자격확인서",
+    "keywords": ["건강보험", "자격", "확인서"],
+    "snippet": "국민건강보험공단 또는 정부24 발급",
+    "answer": "건강보험 자격확인서는 국민건강보험공단 홈페이지 또는 정부24에서 무료로 발급받을 수 있습니다.",
+    "source": "국민건강보험공단",
+    "href": null
+  },
+  {
+    "id": "minwon_resident_copy",
+    "kind": "민원",
+    "title": "주민등록표 등본·초본 발급",
+    "keywords": ["주민등록", "등본", "초본", "발급"],
+    "snippet": "본인 또는 세대원의 등본·초본 온라인 발급",
+    "answer": null,
+    "source": "행정안전부",
+    "href": "/minwon/resident-copy"
+  },
+  {
+    "id": "minwon_move_in",
+    "kind": "민원",
+    "title": "전입신고",
+    "keywords": ["전입신고", "이사", "주소이전"],
+    "snippet": "이사 후 14일 이내 새 주소지 관할 동주민센터·정부24 신고",
+    "answer": null,
+    "source": "행정안전부",
+    "href": "/minwon/move-in"
+  },
+  {
+    "id": "minwon_family_relation",
+    "kind": "민원",
+    "title": "가족관계증명서 발급",
+    "keywords": ["가족관계", "증명서"],
+    "snippet": "본인·배우자·직계존비속의 가족관계 증명",
+    "answer": null,
+    "source": "법무부",
+    "href": "/minwon/family-relation"
+  },
+  {
+    "id": "minwon_passport",
+    "kind": "민원",
+    "title": "여권 발급 신청",
+    "keywords": ["여권", "발급", "재발급"],
+    "snippet": "전자여권 발급 신청 (방문수령 필수)",
+    "answer": null,
+    "source": "외교부",
+    "href": "/minwon/passport"
+  },
+  {
+    "id": "minwon_local_tax_cert",
+    "kind": "민원",
+    "title": "지방세 납세증명서 발급",
+    "keywords": ["지방세", "납세증명", "체납"],
+    "snippet": "체납이 없음을 증명하는 서류 발급",
+    "answer": null,
+    "source": "지자체",
+    "href": "/minwon/local-tax-cert"
+  },
+  {
+    "id": "bojo_seoul_youth_rent",
+    "kind": "보조금",
+    "title": "서울 청년월세 한시 특별지원",
+    "keywords": ["청년", "월세", "주거", "서울"],
+    "snippet": "만 19~34세 청년 1인가구 월세 지원 (월 최대 20만원)",
+    "answer": null,
+    "source": "서울특별시",
+    "href": "/bojo24/svc/svc_seoul_youth_rent"
+  },
+  {
+    "id": "bojo_multichild_care",
+    "kind": "보조금",
+    "title": "다자녀가구 양육수당",
+    "keywords": ["다자녀", "양육수당"],
+    "snippet": "3자녀 이상 가구의 자녀 양육비 지원",
+    "answer": null,
+    "source": "보건복지부",
+    "href": "/bojo24/svc/svc_multichild_care_allowance"
+  },
+  {
+    "id": "bojo_basic_pension",
+    "kind": "보조금",
+    "title": "기초연금",
+    "keywords": ["기초연금", "노인", "65세"],
+    "snippet": "만 65세 이상 소득하위 70% 노인 월 최대 40만원",
+    "answer": null,
+    "source": "보건복지부",
+    "href": "/bojo24/svc/svc_basic_pension"
+  },
+  {
+    "id": "bojo_disability_pension",
+    "kind": "보조금",
+    "title": "장애인연금",
+    "keywords": ["장애인", "장애인연금"],
+    "snippet": "중증장애인의 근로능력 저하 보전",
+    "answer": null,
+    "source": "보건복지부",
+    "href": "/bojo24/svc/svc_disability_pension"
+  },
+  {
+    "id": "bojo_energy_voucher",
+    "kind": "보조금",
+    "title": "에너지바우처",
+    "keywords": ["에너지", "바우처", "전기", "도시가스"],
+    "snippet": "기초·차상위 중 노인·영유아·장애인 가구 에너지 비용 지원",
+    "answer": null,
+    "source": "산업통상자원부",
+    "href": "/bojo24/svc/svc_energy_voucher"
+  },
+  {
+    "id": "info_passport_underage",
+    "kind": "정보",
+    "title": "미성년자 여권 발급",
+    "keywords": ["여권", "미성년자", "미성년", "법정대리인"],
+    "snippet": "법정대리인 동의 필수. 발급 수수료 할인 적용.",
+    "answer": "만 18세 미만 미성년자는 법정대리인 동의서가 필요합니다. 만 8세 미만은 5년 단수여권만 발급 가능하며, 수수료는 25,000~45,000원 사이입니다.",
+    "source": "외교부",
+    "href": null
+  },
+  {
+    "id": "info_local_tax_cert",
+    "kind": "정보",
+    "title": "지방세 납세증명서 유효기간",
+    "keywords": ["지방세", "납세증명", "유효기간"],
+    "snippet": "발급일로부터 30일",
+    "answer": "지방세 납세증명서의 유효기간은 발급일로부터 30일이며, 정부24에서 무료로 발급할 수 있습니다.",
+    "source": "행정안전부",
+    "href": null
+  },
+  {
+    "id": "info_marriage_registration",
+    "kind": "정보",
+    "title": "혼인신고 절차",
+    "keywords": ["혼인신고", "결혼", "절차"],
+    "snippet": "양쪽 당사자와 성년 증인 2명의 서명 필요",
+    "answer": "혼인신고서에 양쪽 당사자와 성년 증인 2명의 서명·날인이 있어야 하며, 시·군·구청 또는 동주민센터에 제출합니다. 신고 후 즉시 효력 발생.",
+    "source": "법무부",
+    "href": null
+  },
+  {
+    "id": "info_juminbeonho_change",
+    "kind": "정보",
+    "title": "주민등록번호 변경 절차",
+    "keywords": ["주민등록번호", "변경", "유출"],
+    "snippet": "주민등록번호변경위원회 심사 후 변경",
+    "answer": "주민등록번호 유출로 생명·신체에 위해를 입거나 재산상 피해를 입은 사람은 주민등록번호변경위원회에 변경 신청할 수 있습니다. 심사 기간은 약 6개월.",
+    "source": "행정안전부",
+    "href": null
+  },
+  {
+    "id": "info_internet_govt_holiday",
+    "kind": "정보",
+    "title": "정부24 인터넷 발급 가능 시간",
+    "keywords": ["정부24", "인터넷", "발급", "시간", "공휴일"],
+    "snippet": "24시간 365일 (공휴일 포함)",
+    "answer": "정부24 인터넷 발급은 24시간 365일 가능하며, 공휴일에도 이용할 수 있습니다. 일부 서비스는 새벽 점검시간(03:00~04:00)에 일시 중단됩니다.",
+    "source": "정부24 운영센터",
+    "href": null
+  }
+]

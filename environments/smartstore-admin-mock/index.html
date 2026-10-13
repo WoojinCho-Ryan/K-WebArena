@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트스토어센터</title>
+    <meta name="description" content="네이버 스마트스토어센터 - 판매자 관리 시스템" />
+    <!-- Modern Korean Typography -->
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar (LNB) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>스마트스토어 센터</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="icon">⌂</i> 홈
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">▦</i> 상품관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="product_list.html">상품 조회/수정</a></li>
+                            <li><a href="product_register.html">상품 등록</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">🧾</i> 판매관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="order_check.html">발주(주문)확인/발송관리</a></li>
+                            <li><a href="order_delivery.html">배송현황 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">✉</i> 문의/리뷰관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="cs_inquiry.html">고객 문의 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">💰</i> 정산관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="settlement.html">정산내역</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Navigation (GNB) -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="메뉴 열기/닫기">☰</button>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <span class="store-name">테스트스토어(TEST)</span>
+                        <span class="user-role">판매자</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="content-area">
+                <div class="page-header">
+                    <h1 class="page-title">할 일 (To-Do)</h1>
+                    <span class="last-updated">최근 업데이트: 오늘 09:00</span>
+                </div>
+
+                <div class="dashboard-grid">
+                    <a href="order_check.html" class="dashboard-card status-card"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>결제대기</h3>
+                        <div class="status-value">0 <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_check.html" class="dashboard-card status-card highlight"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>신규주문</h3>
+                        <div class="status-value text-green"><span id="cnt-new">-</span> <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_delivery.html" class="dashboard-card status-card highlight"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>배송준비</h3>
+                        <div class="status-value text-green"><span id="cnt-ready">-</span> <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_delivery.html" class="dashboard-card status-card"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>배송중</h3>
+                        <div class="status-value"><span id="cnt-shipping">-</span> <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_delivery.html" class="dashboard-card status-card"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>배송완료</h3>
+                        <div class="status-value"><span id="cnt-delivered">-</span> <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_check.html" class="dashboard-card status-card"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>취소요청</h3>
+                        <div class="status-value text-red"><span id="cnt-cancel">-</span> <span class="unit">건</span></div>
+                    </a>
+                    <a href="order_check.html" class="dashboard-card status-card"
+                        style="text-decoration: none; color: inherit;">
+                        <h3>반품/교환요청</h3>
+                        <div class="status-value">0 <span class="unit">건</span></div>
+                    </a>
+                </div>
+
+                <div class="dashboard-lower">
+                    <div class="card wide-card">
+                        <div class="card-header">
+                            <h3>공지사항</h3>
+                            <a href="#" class="more-link" onclick="alert('공지사항 게시판으로 이동합니다.'); return false;">더보기 +</a>
+                        </div>
+                        <ul class="notice-list">
+                            <li><a href="#" onclick="alert('공지사항 상세페이지입니다.'); return false;"><span
+                                        class="badge new">N</span>[안내] 스마트스토어 시스템 점검 사전 안내 (5/10)</a><span
+                                    class="date">2026.05.02</span></li>
+                            <li><a href="#" onclick="alert('공지사항 상세페이지입니다.'); return false;">[안내] 통합 반품 배송비 자동 계산 기능
+                                    업데이트</a><span class="date">2026.04.28</span></li>
+                            <li><a href="#" onclick="alert('공지사항 상세페이지입니다.'); return false;">[필독] 판매자 개인정보 보호를 위한 계정 보안
+                                    강화 안내</a><span class="date">2026.04.20</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="card wide-card">
+                        <div class="card-header">
+                            <h3>문의/리뷰</h3>
+                        </div>
+                        <div class="inquiry-stats">
+                            <a href="cs_inquiry.html" class="stat-item" style="text-decoration: none; color: inherit;">
+                                <span class="label">고객문의 (답변대기)</span>
+                                <span class="value text-red" id="cnt-qna-wait">-</span>
+                            </a>
+                            <a href="#" class="stat-item" onclick="alert('리뷰 관리 페이지는 아직 준비 중입니다.'); return false;"
+                                style="text-decoration: none; color: inherit;">
+                                <span class="label">새로운 리뷰</span>
+                                <span class="value text-green">5</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="mockOrders.js"></script>
+    <script src="mockQnA.js" onerror="window.mockQnA=[]"></script>
+    <script src="main.js"></script>
+    <script>
+        (function () {
+            if (typeof mockOrders !== 'undefined') {
+                const cnt = (status) => mockOrders.filter(o => o.status === status).length;
+                document.getElementById('cnt-new').textContent = cnt('신규주문');
+                document.getElementById('cnt-ready').textContent = cnt('발송준비');
+                document.getElementById('cnt-shipping').textContent = cnt('배송중');
+                document.getElementById('cnt-delivered').textContent = cnt('배송완료');
+                document.getElementById('cnt-cancel').textContent = cnt('취소요청');
+            }
+            if (typeof mockQnA !== 'undefined') {
+                const wait = mockQnA.filter(q => q.status === '답변대기').length;
+                document.getElementById('cnt-qna-wait').textContent = wait;
+            }
+        })();
+    </script>
+</body>
+
+</html>

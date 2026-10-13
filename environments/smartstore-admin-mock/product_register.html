@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상품 등록 - 스마트스토어센터</title>
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/variable/pretendardvariable.css"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="components.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>스마트스토어 센터</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="icon">⌂</i> 홈
+                        </a>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">▦</i> 상품관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="product_list.html">상품 조회/수정</a></li>
+                            <li><a href="product_register.html">상품 등록</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">🧾</i> 판매관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="order_check.html">발주(주문)확인/발송관리</a></li>
+                            <li><a href="order_delivery.html">배송현황 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">✉</i> 문의/리뷰관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="cs_inquiry.html">고객 문의 관리</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link toggle-submenu">
+                            <i class="icon">💰</i> 정산관리
+                            <span class="chevron">▾</span>
+                        </a>
+                        <ul class="submenu">
+                            <li><a href="settlement.html">정산내역</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" aria-label="메뉴 열기/닫기">☰</button>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-profile">
+                        <span class="store-name">테스트스토어(TEST)</span>
+                        <span class="user-role">판매자</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px;">
+                    <div>
+                        <h1 class="page-title" id="pageTitle">상품 등록</h1>
+                        <div id="pageMeta" style="font-size:12px; color:#6b7280; margin-top:6px;">신규 상품을 등록할 수 있습니다.</div>
+                    </div>
+                    <a class="btn btn-outline" href="product_list.html">목록으로</a>
+                </div>
+
+                <form id="productForm">
+                    <div class="section-panel" style="margin-bottom: 20px;">
+                        <div class="section-header">
+                            <h2>기본 정보</h2>
+                        </div>
+                        <div class="section-content">
+                            <div class="form-group">
+                                <label class="form-label">상품번호</label>
+                                <input type="text" class="form-control" id="productId" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">카테고리 <span class="required">*</span></label>
+                                <div class="flex-row">
+                                    <select class="form-control" id="category1" style="width: 190px;">
+                                        <option value="">대분류 선택</option>
+                                    </select>
+                                    <select class="form-control" id="category2" style="width: 190px;">
+                                        <option value="">중분류 선택</option>
+                                    </select>
+                                    <select class="form-control" id="category3" style="width: 190px;">
+                                        <option value="">소분류 선택</option>
+                                    </select>
+                                    <select class="form-control" id="category4" style="width: 220px;">
+                                        <option value="">세분류 선택</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">상품명 <span class="required">*</span></label>
+                                <input type="text" class="form-control" id="productName" placeholder="상품명을 입력해 주세요.">
+                            </div>
+                            <div class="flex-row" style="gap: 20px;">
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">브랜드</label>
+                                    <input type="text" class="form-control" id="brandName" placeholder="브랜드명">
+                                </div>
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">제조사</label>
+                                    <input type="text" class="form-control" id="manufacturer" placeholder="제조사명">
+                                </div>
+                            </div>
+                            <div class="flex-row" style="gap: 20px;">
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">판매가 <span class="required">*</span></label>
+                                    <input type="number" class="form-control" id="productPrice" placeholder="숫자만 입력">
+                                </div>
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">대표 재고</label>
+                                    <input type="number" class="form-control" id="productStock" placeholder="재고 수량">
+                                </div>
+                            </div>
+                            <div class="flex-row" style="gap: 20px;">
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">판매상태</label>
+                                    <select class="form-control" id="saleStatus">
+                                        <option value="판매중">판매중</option>
+                                        <option value="품절">품절</option>
+                                        <option value="판매중지">판매중지</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">전시상태</label>
+                                    <select class="form-control" id="displayStatus">
+                                        <option value="전시중">전시중</option>
+                                        <option value="전시중지">전시중지</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex-row" style="gap: 20px;">
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">할인 금액</label>
+                                    <input type="number" class="form-control" id="discountAmount" placeholder="원 단위 할인 금액">
+                                </div>
+                                <div class="form-group" style="flex:1;">
+                                    <label class="form-label">할인 종료일</label>
+                                    <input type="date" class="form-control" id="discountEndDate">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">메인 이미지 URL</label>
+                                <input type="text" class="form-control" id="mainImageUrl" placeholder="https:// 형식의 이미지 주소">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">상품 요약 정보</label>
+                                <textarea class="form-control" id="summaryText" rows="3" placeholder="상품 요약 정보를 입력해 주세요."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">상품 상세설명</label>
+                                <textarea class="form-control" id="productDescription" rows="10" placeholder="상품 상세설명을 입력해 주세요."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-panel" style="margin-bottom: 20px;">
+                        <div class="section-header">
+                            <h2>옵션 설정</h2>
+                        </div>
+                        <div class="section-content">
+                            <div class="radio-group" style="margin-bottom: 20px;">
+                                <label class="radio-label">
+                                    <input type="radio" name="useOption" value="N" checked> 옵션 사용 안 함
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="useOption" value="Y"> 옵션 사용
+                                </label>
+                            </div>
+
+                            <div id="optionSetupArea" style="display:none; background:#f9fafb; padding:24px; border:1px solid #e5e7eb; border-radius:4px;">
+                                <div class="flex-row" style="gap: 20px; margin-bottom: 16px;">
+                                    <div class="form-group" style="flex:1;">
+                                        <label class="form-label">옵션명</label>
+                                        <input type="text" class="form-control" id="optionNameInput" placeholder="예: 색상, 사이즈">
+                                    </div>
+                                    <div class="form-group" style="flex:2;">
+                                        <label class="form-label">옵션값</label>
+                                        <input type="text" class="form-control" id="optionValuesInput" placeholder="예: 블랙, 화이트, 레드">
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:8px; margin-bottom:16px;">
+                                    <button type="button" class="btn btn-outline" id="applyOptionValues">옵션값 적용</button>
+                                    <button type="button" class="btn btn-outline" id="addOptionRow">옵션 한 줄 추가</button>
+                                </div>
+                                <div style="overflow-x:auto;">
+                                    <table class="table" style="background:#fff; border:1px solid #e5e7eb;">
+                                        <thead>
+                                            <tr>
+                                                <th>옵션값</th>
+                                                <th>추가금액</th>
+                                                <th>재고</th>
+                                                <th>상태</th>
+                                                <th>삭제</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="optionTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-panel" style="margin-bottom: 24px;">
+                        <div class="section-header">
+                            <h2>현재 상품 요약</h2>
+                        </div>
+                        <div class="section-content" id="summaryPanel" style="font-size:13px; color:#4b5563;">
+                            아직 저장되지 않은 신규 상품입니다.
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 32px; margin-bottom: 40px;">
+                        <button type="button" class="btn btn-lg btn-outline" id="cancelButton" style="margin-right: 10px;">취소</button>
+                        <button type="button" class="btn btn-lg btn-primary" id="saveButton">저장하기</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="mockData.js"></script>
+    <script src="mockStore.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const store = window.smartstoreStore;
+        const params = new URLSearchParams(window.location.search);
+        const editingProductId = params.get('productId');
+        const isEditMode = Boolean(editingProductId);
+        let currentProduct = isEditMode ? store.getProductById(editingProductId) : store.createEmptyProduct();
+
+        function renderCategoryOptions(select, values, placeholder, selectedValue) {
+            select.innerHTML = [`<option value="">${placeholder}</option>`]
+                .concat(values.map((value) => `<option value="${value}">${value}</option>`))
+                .join('');
+            if (selectedValue) select.value = selectedValue;
+        }
+
+        function syncCategorySelects(selected = {}) {
+            const category1Select = document.getElementById('category1');
+            const category2Select = document.getElementById('category2');
+            const category3Select = document.getElementById('category3');
+            const category4Select = document.getElementById('category4');
+
+            renderCategoryOptions(category1Select, store.getCategoryChildren([]), '대분류 선택', selected.category1);
+            renderCategoryOptions(category2Select, store.getCategoryChildren([category1Select.value]), '중분류 선택', selected.category2);
+            renderCategoryOptions(category3Select, store.getCategoryChildren([category1Select.value, category2Select.value]), '소분류 선택', selected.category3);
+            renderCategoryOptions(category4Select, store.getCategoryChildren([category1Select.value, category2Select.value, category3Select.value]), '세분류 선택', selected.category4);
+        }
+
+        function createOptionRow(option = {}) {
+            return `
+                <tr>
+                    <td><input type="text" class="form-control option-value" value="${option.value || ''}" placeholder="옵션값"></td>
+                    <td><input type="number" class="form-control option-price" value="${option.priceDelta || 0}" style="width:120px;"></td>
+                    <td><input type="number" class="form-control option-stock" value="${option.stock !== undefined ? option.stock : 999}" style="width:120px;"></td>
+                    <td>
+                        <select class="form-control option-status" style="width:120px;">
+                            <option value="정상"${option.status === '정상' ? ' selected' : ''}>정상</option>
+                            <option value="품절"${option.status === '품절' ? ' selected' : ''}>품절</option>
+                        </select>
+                    </td>
+                    <td><button type="button" class="btn btn-sm btn-outline delete-option">삭제</button></td>
+                </tr>
+            `;
+        }
+
+        function renderOptionTable(optionDetails) {
+            const tbody = document.getElementById('optionTableBody');
+            tbody.innerHTML = optionDetails.length
+                ? optionDetails.map((option) => createOptionRow(option)).join('')
+                : createOptionRow();
+            tbody.querySelectorAll('.delete-option').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const rows = Array.from(tbody.querySelectorAll('tr'));
+                    if (rows.length === 1) {
+                        rows[0].querySelectorAll('input').forEach((input) => { input.value = ''; });
+                        rows[0].querySelector('.option-price').value = 0;
+                        rows[0].querySelector('.option-stock').value = 999;
+                        rows[0].querySelector('.option-status').value = '정상';
+                        return;
+                    }
+                    button.closest('tr').remove();
+                });
+            });
+        }
+
+        function collectOptionDetails() {
+            return Array.from(document.querySelectorAll('#optionTableBody tr'))
+                .map((row) => ({
+                    value: row.querySelector('.option-value').value.trim(),
+                    priceDelta: Number(row.querySelector('.option-price').value || 0),
+                    stock: Number(row.querySelector('.option-stock').value || 0),
+                    status: row.querySelector('.option-status').value,
+                }))
+                .filter((option) => option.value);
+        }
+
+        function updateSummaryPanel(product) {
+            const reviewText = product.reviewCount ? `${product.reviewCount}건 / 평점 ${Number(product.reviewAverage).toFixed(1)}` : '리뷰 없음';
+            document.getElementById('summaryPanel').innerHTML = `
+                <div style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:12px;">
+                    <div><strong>현재 상품명</strong><br>${product.title || '-'}</div>
+                    <div><strong>카테고리</strong><br>${[product.category1, product.category2, product.category3, product.category4].filter(Boolean).join(' > ') || '-'}</div>
+                    <div><strong>판매/전시 상태</strong><br>${product.saleStatus} / ${product.displayStatus}</div>
+                    <div><strong>리뷰 정보</strong><br>${reviewText}</div>
+                </div>
+            `;
+        }
+
+        function toggleOptionArea(value) {
+            document.getElementById('optionSetupArea').style.display = value === 'Y' ? 'block' : 'none';
+        }
+
+        function fillForm(product) {
+            document.getElementById('productId').value = product.productId;
+            document.getElementById('productName').value = product.title || '';
+            document.getElementById('brandName').value = product.brand || '';
+            document.getElementById('manufacturer').value = product.manufacturer || '';
+            document.getElementById('productPrice').value = product.price || 0;
+            document.getElementById('productStock').value = product.stock || 0;
+            document.getElementById('saleStatus').value = product.saleStatus || '판매중';
+            document.getElementById('displayStatus').value = product.displayStatus || '전시중';
+            document.getElementById('discountAmount').value = product.discountAmount || 0;
+            document.getElementById('discountEndDate').value = product.discountEndDate || '';
+            document.getElementById('mainImageUrl').value = product.imageUrl || '';
+            document.getElementById('summaryText').value = product.summaryText || '';
+            document.getElementById('productDescription').value = product.descriptionHtml || '';
+            document.getElementById('optionNameInput').value = product.optionName || '옵션';
+            document.getElementById('optionValuesInput').value = (product.optionDetails || []).map((option) => option.value).join(', ');
+
+            syncCategorySelects({
+                category1: product.category1,
+                category2: product.category2,
+                category3: product.category3,
+                category4: product.category4,
+            });
+
+            const useOption = product.optionDetails && product.optionDetails.length ? 'Y' : 'N';
+            document.querySelector(`input[name="useOption"][value="${useOption}"]`).checked = true;
+            toggleOptionArea(useOption);
+            renderOptionTable(product.optionDetails || []);
+            updateSummaryPanel(product);
+        }
+
+        function buildProductFromForm() {
+            const optionEnabled = document.querySelector('input[name="useOption"]:checked').value === 'Y';
+            const optionDetails = optionEnabled ? collectOptionDetails() : [];
+
+            return {
+                ...(currentProduct || store.createEmptyProduct()),
+                productId: document.getElementById('productId').value || store.createEmptyProduct().productId,
+                title: document.getElementById('productName').value.trim(),
+                brand: document.getElementById('brandName').value.trim(),
+                manufacturer: document.getElementById('manufacturer').value.trim(),
+                price: Number(document.getElementById('productPrice').value || 0),
+                stock: Number(document.getElementById('productStock').value || 0),
+                saleStatus: document.getElementById('saleStatus').value,
+                displayStatus: document.getElementById('displayStatus').value,
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+                category3: document.getElementById('category3').value,
+                category4: document.getElementById('category4').value,
+                optionName: document.getElementById('optionNameInput').value.trim() || '옵션',
+                optionDetails,
+                options: optionDetails.map((option) => option.value),
+                imageUrl: document.getElementById('mainImageUrl').value.trim(),
+                summaryText: document.getElementById('summaryText').value.trim(),
+                descriptionHtml: document.getElementById('productDescription').value.trim(),
+                discountAmount: Number(document.getElementById('discountAmount').value || 0),
+                discountEndDate: document.getElementById('discountEndDate').value,
+                registeredAt: currentProduct && currentProduct.registeredAt ? currentProduct.registeredAt : new Date().toISOString().slice(0, 10),
+                isNew: currentProduct ? currentProduct.isNew : true,
+            };
+        }
+
+        function validateForm(product) {
+            if (!product.title) {
+                alert('상품명을 입력해 주세요.');
+                return false;
+            }
+            if (!product.category1 || !product.category2) {
+                alert('카테고리를 선택해 주세요.');
+                return false;
+            }
+            if (!product.price) {
+                alert('판매가를 입력해 주세요.');
+                return false;
+            }
+            if (document.querySelector('input[name="useOption"]:checked').value === 'Y' && !product.optionDetails.length) {
+                alert('옵션을 하나 이상 입력해 주세요.');
+                return false;
+            }
+            return true;
+        }
+
+        function saveProduct() {
+            const product = buildProductFromForm();
+            if (!validateForm(product)) return;
+            currentProduct = store.saveProduct(product);
+            alert(`[${currentProduct.title}] 상품 정보를 저장했습니다.`);
+            window.location.href = `product_list.html?searchType=product_name&keyword=${encodeURIComponent(currentProduct.title)}`;
+        }
+
+        document.getElementById('category1').addEventListener('change', () => {
+            syncCategorySelects({ category1: document.getElementById('category1').value });
+        });
+        document.getElementById('category2').addEventListener('change', () => {
+            syncCategorySelects({
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+            });
+        });
+        document.getElementById('category3').addEventListener('change', () => {
+            syncCategorySelects({
+                category1: document.getElementById('category1').value,
+                category2: document.getElementById('category2').value,
+                category3: document.getElementById('category3').value,
+            });
+        });
+
+        document.querySelectorAll('input[name="useOption"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                toggleOptionArea(event.target.value);
+            });
+        });
+
+        document.getElementById('applyOptionValues').addEventListener('click', () => {
+            const optionName = document.getElementById('optionNameInput').value.trim() || '옵션';
+            const values = document.getElementById('optionValuesInput').value
+                .split(',')
+                .map((value) => value.trim())
+                .filter(Boolean);
+
+            if (!values.length) {
+                alert('옵션값을 입력해 주세요.');
+                return;
+            }
+
+            document.getElementById('optionNameInput').value = optionName;
+            renderOptionTable(values.map((value) => ({ value, priceDelta: 0, stock: 999, status: '정상' })));
+        });
+
+        document.getElementById('addOptionRow').addEventListener('click', () => {
+            renderOptionTable([
+                ...collectOptionDetails(),
+                { value: '', priceDelta: 0, stock: 999, status: '정상' },
+            ]);
+        });
+
+        document.getElementById('saveButton').addEventListener('click', saveProduct);
+        document.getElementById('cancelButton').addEventListener('click', () => {
+            window.location.href = 'product_list.html';
+        });
+
+        if (isEditMode && !currentProduct) {
+            alert('해당 상품을 찾을 수 없습니다.');
+            window.location.href = 'product_list.html';
+        } else {
+            if (isEditMode) {
+                document.title = '상품 수정 - 스마트스토어센터';
+                document.getElementById('pageTitle').textContent = '상품 수정';
+                document.getElementById('pageMeta').textContent = '실제 스마트스토어센터의 상품 조회/수정 흐름을 반영한 편집 화면입니다.';
+                document.getElementById('saveButton').textContent = '수정 저장';
+            }
+            fillForm(currentProduct);
+        }
+    </script>
+</body>
+
+</html>

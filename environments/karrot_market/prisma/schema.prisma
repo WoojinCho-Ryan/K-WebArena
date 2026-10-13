@@ -1,0 +1,174 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  password    String
+  name        String
+  avatar      String?
+  temperature Float    @default(36.5)
+  region      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products        Product[]
+  likes           Like[]
+  chatsAsBuyer    Chat[]        @relation("buyer")
+  chatsAsSeller   Chat[]        @relation("seller")
+  sentMessages    Message[]
+  writtenReviews  Review[]      @relation("reviewer")
+  receivedReviews Review[]      @relation("reviewee")
+  reportsGiven    Report[]      @relation("reporter")
+  reportsReceived Report[]      @relation("reported")
+  townPosts       TownPost[]
+  townComments    TownComment[]
+  blocksGiven     Block[]       @relation("blocker")
+  blocksReceived  Block[]       @relation("blocked")
+  keywords        Keyword[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  price       Int
+  category    String
+  status      String   @default("selling")
+  viewCount   Int      @default(0)
+  images      String[]
+  region      String
+  negotiable  Boolean  @default(false)
+  personaId   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  seller   User     @relation(fields: [sellerId], references: [id])
+  sellerId String
+  likes    Like[]
+  chats    Chat[]
+  reports  Report[]
+}
+
+model Like {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  user      User    @relation(fields: [userId], references: [id])
+  userId    String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+
+  @@unique([userId, productId])
+}
+
+model Chat {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  buyer     User     @relation("buyer", fields: [buyerId], references: [id])
+  buyerId   String
+  seller    User     @relation("seller", fields: [sellerId], references: [id])
+  sellerId  String
+  product   Product  @relation(fields: [productId], references: [id])
+  productId String
+  messages  Message[]
+
+  @@unique([buyerId, productId])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  text      String
+  type      String   @default("text")
+  imageUrl  String?
+  createdAt DateTime @default(now())
+
+  sender   User   @relation(fields: [senderId], references: [id])
+  senderId String
+  chat     Chat   @relation(fields: [chatId], references: [id])
+  chatId   String
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  score      Int
+  text       String
+  createdAt  DateTime @default(now())
+
+  reviewer   User   @relation("reviewer", fields: [reviewerId], references: [id])
+  reviewerId String
+  reviewee   User   @relation("reviewee", fields: [revieweeId], references: [id])
+  revieweeId String
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reason     String
+  createdAt  DateTime @default(now())
+
+  reporter   User     @relation("reporter", fields: [reporterId], references: [id])
+  reporterId String
+  reported   User?    @relation("reported", fields: [reportedId], references: [id])
+  reportedId String?
+  product    Product? @relation(fields: [productId], references: [id])
+  productId  String?
+}
+
+model Block {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  blocker   User   @relation("blocker", fields: [blockerId], references: [id])
+  blockerId String
+  blocked   User   @relation("blocked", fields: [blockedId], references: [id])
+  blockedId String
+
+  @@unique([blockerId, blockedId])
+}
+
+model Keyword {
+  id        String   @id @default(cuid())
+  word      String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+}
+
+model TownPost {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  category  String
+  likes     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author   User          @relation(fields: [authorId], references: [id])
+  authorId String
+  comments TownComment[]
+}
+
+model TownComment {
+  id        String   @id @default(cuid())
+  text      String
+  createdAt DateTime @default(now())
+
+  author   User     @relation(fields: [authorId], references: [id])
+  authorId String
+  post     TownPost @relation(fields: [postId], references: [id])
+  postId   String
+
+  parent   TownComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  parentId String?
+  replies  TownComment[] @relation("CommentReplies")
+}

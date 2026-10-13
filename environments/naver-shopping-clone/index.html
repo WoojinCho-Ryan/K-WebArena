@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Hugging Face 정적 Space 는 "/" 요청을 "/index.html" 로 302 리다이렉트한다.
+      // React Router 에는 "/index.html" 라우트가 없어 홈이 렌더되지 않는다
+      // (콘솔: No routes matched location "/index.html"). 번들이 실행되기 전에
+      // 주소만 "/" 로 되돌린다. replaceState 는 네트워크 요청을 만들지 않으므로
+      // 리다이렉트 루프가 생기지 않는다.
+      // 로컬 도커(nginx try_files)는 경로를 바꾸지 않으므로 여기서는 무동작이다.
+      (function () {
+        var p = location.pathname;
+        if (p.slice(-11) === "/index.html") {
+          history.replaceState(null, "",
+            p.slice(0, -10) + location.search + location.hash);
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>네이버쇼핑</title>
+    <meta name="description" content="네이버쇼핑 - 원하는 상품을 한 곳에서, 다양한 쇼핑몰의 가격 비교부터 구매까지." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
